@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cruise xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="cruise-config.xsd" schemaVersion="139">
+  <server agentAutoRegisterKey="fb0b80c8-42c2-4da1-a570-79251dbb010d" webhookSecret="6d38fe8b-38e0-4ade-8c68-691cbdd51425" serverId="8647f70d-cf9d-436c-afd4-0b9c1885df69" tokenGenerationKey="c6043065-7297-4afe-977e-eb5a42a666ee">
+    <artifacts>
+      <artifactsDir>artifacts</artifactsDir>
+    </artifacts>
+  </server>
+  <pipelines group="My-Pipepline">
+    <pipeline name="first-pipeline">
+      <materials>
+        <git url="https://github.com/aiimannnn/my-quiz.git" branch="main" />
+      </materials>
+      <stage name="stage1">
+        <jobs>
+          <job name="job1">
+            <tasks>
+              <exec command="echo">
+                <arg>Hello</arg>
+                <arg>World</arg>
+              </exec>
+            </tasks>
+          </job>
+        </jobs>
+      </stage>
+    </pipeline>
+  </pipelines>
+</cruise>
